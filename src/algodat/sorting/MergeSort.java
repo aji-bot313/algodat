@@ -1,4 +1,39 @@
 package algodat.sorting;
-import algodat.linkedlist.*;
-public class MergeSort { public static void sort(LinkedList l){ l.setHead(ms(l.getHead())); } static Node ms(Node h){ if(h==null||h.next==null)return h; Node s=h,f=h.next; while(f!=null&&f.next!=null){s=s.next;f=f.next.next;} Node r=s.next;s.next=null; return mg(ms(h),ms(r)); } static Node mg(Node a,Node b){ Node d=new Node(0),t=d; while(a!=null&&b!=null){if(a.data<=b.data){t.next=a;a=a.next;}else{t.next=b;b=b.next;}t=t.next;} t.next=a!=null?a:b; return d.next; } }
 
+import algodat.linkedlist.*;
+
+public class MergeSort {
+    public static void sort(LinkedList l) {
+        l.setHead(ms(l.getHead()));
+    }
+
+    static Node ms(Node h) {
+        if (h == null || h.next == null) {
+            return h;
+        }
+        Node s = h, f = h.next;
+        while (f != null && f.next != null) {
+            s = s.next;
+            f = f.next.next;
+        }
+        Node r = s.next;
+        s.next = null;
+        return mg(ms(h), ms(r));
+    }
+
+    static Node mg(Node a, Node b) {
+        Node d = new Node(0), t = d;
+        while (a != null && b != null) {
+            if (a.data <= b.data) {
+                t.next = a;
+                a = a.next;
+            } else {
+                t.next = b;
+                b = b.next;
+            }
+            t = t.next;
+        }
+        t.next = a != null ? a : b;
+        return d.next;
+    }
+}
