@@ -34,7 +34,7 @@ A clean, zero-dependency, packaged Java 17+ library implementing core data struc
 │   ├── STACK.md
 │   ├── QUEUE.md
 │   ├── TREE.md
-│   ├── GRAPH.md
+│   └── GRAPH.md
 │
 └── src/
     └── algodat/
