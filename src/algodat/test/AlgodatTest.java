@@ -1,3 +1,5 @@
+package algodat.test;
+
 import algodat.graph.*;
 import algodat.linkedlist.*;
 import algodat.queue.*;
