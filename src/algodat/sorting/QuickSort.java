@@ -4,7 +4,13 @@ import algodat.linkedlist.*;
 
 public class QuickSort {
     public static void sort(LinkedList l) {
-        l.setHead(qs(l.getHead()));
+        Node head = qs(l.getHead());
+        l.setHead(head);
+        Node t = head;
+        while (t != null && t.next != null) {
+            t = t.next;
+        }
+        l.setTail(t);
     }
 
     static Node qs(Node h) {

@@ -4,14 +4,15 @@ import algodat.linkedlist.*;
 
 public class BubbleSort {
     public static void sort(LinkedList l) {
-        if (l.getHead() == null) {
+        int n = l.getLength();
+        if (l.getHead() == null || n <= 1) {
             return;
         }
         boolean s;
         do {
             s = false;
             Node c = l.getHead();
-            while (c.next != null) {
+            for (int i = 0; i < n - 1 && c.next != null; i++) {
                 if (c.data > c.next.data) {
                     int t = c.data;
                     c.data = c.next.data;

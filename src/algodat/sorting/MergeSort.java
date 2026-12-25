@@ -4,7 +4,13 @@ import algodat.linkedlist.*;
 
 public class MergeSort {
     public static void sort(LinkedList l) {
-        l.setHead(ms(l.getHead()));
+        Node head = ms(l.getHead());
+        l.setHead(head);
+        Node t = head;
+        while (t != null && t.next != null) {
+            t = t.next;
+        }
+        l.setTail(t);
     }
 
     static Node ms(Node h) {

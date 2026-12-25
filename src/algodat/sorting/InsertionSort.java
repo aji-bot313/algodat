@@ -22,5 +22,10 @@ public class InsertionSort {
             c = n;
         }
         l.setHead(s);
+        Node t = s;
+        while (t != null && t.next != null) {
+            t = t.next;
+        }
+        l.setTail(t);
     }
 }
