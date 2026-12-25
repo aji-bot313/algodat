@@ -1,4 +1,4 @@
-**[ Home ]** | [Linked List](docs/LINKED_LIST.md) | [Sorting](docs/SORTING.md) | [Stack](docs/STACK.md) | [Queue](docs/QUEUE.md) | [Tree](docs/TREE.md) | [Graph](docs/GRAPH.md) | [Technical Report](docs/TECHNICAL_REPORT.md)
+**[ Home ]** | [Linked List](docs/LINKED_LIST.md) | [Sorting](docs/SORTING.md) | [Stack](docs/STACK.md) | [Queue](docs/QUEUE.md) | [Tree](docs/TREE.md) | [Graph](docs/GRAPH.md) | [Testing & Evaluation](TESTING_AND_EVALUATION.md)
 
 ---
 
@@ -20,7 +20,8 @@ A clean, zero-dependency, packaged Java 17+ library implementing core data struc
 | `algodat.queue` | `Queue`, `LinkedQueue`, `DoublyLinkedQueue`, `CircularArrayQueue`, `PriorityNode`, `PriorityQueue` | [QUEUE.md](docs/QUEUE.md) | `algodat.demo.QueueDemo` |
 | `algodat.tree` | `TreeNode`, `BinaryTree`, `BinarySearchTree`, `HeapTree` | [TREE.md](docs/TREE.md) | `algodat.demo.TreeDemo` |
 | `algodat.graph` | `Edge`, `Graph`, `CycleDetection`, `MST`, `Dijkstra` | [GRAPH.md](docs/GRAPH.md) | `algodat.demo.GraphDemo` |
-| `algodat.demo` | `LinkedListDemo`, `SortingDemo`, `StackDemo`, `QueueDemo`, `TreeDemo`, `GraphDemo`, `AllDemos` | [TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md) | `algodat.demo.AllDemos` |
+| `algodat.demo` | `LinkedListDemo`, `SortingDemo`, `StackDemo`, `QueueDemo`, `TreeDemo`, `GraphDemo`, `AllDemos` | — | `algodat.demo.AllDemos` |
+| `algodat.test` | `AlgodatTest` | [TESTING_AND_EVALUATION.md](TESTING_AND_EVALUATION.md) | `algodat.test.AlgodatTest` |
 
 ## Directory Structure
 
@@ -55,6 +56,9 @@ A clean, zero-dependency, packaged Java 17+ library implementing core data struc
 # Compile all sources to out/
 javac -d out (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName })
 
+# Run all tests & benchmark
+java -cp out algodat.test.AlgodatTest
+
 # Run all demos sequentially
 java -cp out algodat.demo.AllDemos
 
@@ -71,6 +75,9 @@ java -cp out/algodat.jar algodat.demo.AllDemos
 ```bash
 # Compile all sources to out/
 javac -d out $(find src -name "*.java")
+
+# Run all tests & benchmark
+java -cp out algodat.test.AlgodatTest
 
 # Run all demos sequentially
 java -cp out algodat.demo.AllDemos
