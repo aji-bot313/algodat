@@ -4,6 +4,10 @@ import algodat.linkedlist.*;
 
 public class InsertionSort {
     public static void sort(LinkedList l) {
+        boolean circular = l instanceof CircularSinglyLinkedList;
+        if (circular && l.getTail() != null) {
+            l.getTail().next = null;
+        }
         Node s = null;
         Node c = l.getHead();
         while (c != null) {
@@ -27,5 +31,8 @@ public class InsertionSort {
             t = t.next;
         }
         l.setTail(t);
+        if (circular && t != null) {
+            t.next = s;
+        }
     }
 }

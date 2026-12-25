@@ -4,6 +4,10 @@ import algodat.linkedlist.*;
 
 public class QuickSort {
     public static void sort(LinkedList l) {
+        boolean circular = l instanceof CircularSinglyLinkedList;
+        if (circular && l.getTail() != null) {
+            l.getTail().next = null;
+        }
         Node head = qs(l.getHead());
         l.setHead(head);
         Node t = head;
@@ -11,6 +15,9 @@ public class QuickSort {
             t = t.next;
         }
         l.setTail(t);
+        if (circular && t != null) {
+            t.next = head;
+        }
     }
 
     static Node qs(Node h) {

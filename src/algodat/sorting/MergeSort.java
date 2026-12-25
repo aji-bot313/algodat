@@ -4,6 +4,10 @@ import algodat.linkedlist.*;
 
 public class MergeSort {
     public static void sort(LinkedList l) {
+        boolean circular = l instanceof CircularSinglyLinkedList;
+        if (circular && l.getTail() != null) {
+            l.getTail().next = null;
+        }
         Node head = ms(l.getHead());
         l.setHead(head);
         Node t = head;
@@ -11,6 +15,9 @@ public class MergeSort {
             t = t.next;
         }
         l.setTail(t);
+        if (circular && t != null) {
+            t.next = head;
+        }
     }
 
     static Node ms(Node h) {
