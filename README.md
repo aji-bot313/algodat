@@ -20,7 +20,7 @@ A clean, zero-dependency, packaged Java 17+ library implementing core data struc
 | `algodat.queue` | `Queue`, `LinkedQueue`, `DoublyLinkedQueue`, `CircularArrayQueue`, `PriorityNode`, `PriorityQueue` | [QUEUE.md](docs/QUEUE.md) | `algodat.demo.QueueDemo` |
 | `algodat.tree` | `TreeNode`, `BinaryTree`, `BinarySearchTree`, `HeapTree` | [TREE.md](docs/TREE.md) | `algodat.demo.TreeDemo` |
 | `algodat.graph` | `Edge`, `Graph`, `CycleDetection`, `MST`, `Dijkstra` | [GRAPH.md](docs/GRAPH.md) | `algodat.demo.GraphDemo` |
-| `algodat.demo` | `LinkedListDemo`, `SortingDemo`, `StackDemo`, `QueueDemo`, `TreeDemo`, `GraphDemo`, `AllDemos` | — | `algodat.demo.AllDemos` |
+| `algodat.demo` | `LinkedListDemo`, `SortingDemo`, `StackDemo`, `QueueDemo`, `TreeDemo`, `GraphDemo`, `AllDemos` | [TESTING_AND_EVALUATION.md](TESTING_AND_EVALUATION.md) | `algodat.demo.AllDemos` |
 | `algodat.test` | `AlgodatTest` | [TESTING_AND_EVALUATION.md](TESTING_AND_EVALUATION.md) | `algodat.test.AlgodatTest` |
 
 ## Directory Structure
