@@ -1,4 +1,4 @@
-[Home](../README.md) | [Linked List](LINKED_LIST.md) | [Sorting](SORTING.md) | [Stack](STACK.md) | [Queue](QUEUE.md) | **[ Tree ]** | [Graph](GRAPH.md) | [Technical Report](TECHNICAL_REPORT.md)
+[Home](../README.md) | [Linked List](LINKED_LIST.md) | [Sorting](SORTING.md) | [Stack](STACK.md) | [Queue](QUEUE.md) | **[ Tree ]** | [Graph](GRAPH.md) | [Testing & Evaluation](../TESTING_AND_EVALUATION.md)
 
 ---
 
@@ -18,7 +18,7 @@
 | :--- | :--- | :--- |
 | `BinaryTree` | `insert(int v)`, `inorder()`, `preorder()`, `postorder()`, `levelOrder()` | Level-order insertion and 4 traversals |
 | `BinarySearchTree` | `insert(int v)`, `search(int v)`, `findMin()`, `findMax()`, `delete(int v)`, 4 traversals | BST operations including leaf, 1-child, and 2-children delete |
-| `HeapTree` | `HeapTree(boolean isMaxHeap)`, `insert(int v)`, `peek()`, `extractRoot()`, `buildHeap(int[] arr)`, 4 traversals | Dynamic array-backed Min/Max-Heap |
+| `HeapTree` | `HeapTree(boolean min)`, `insert(int v)`, `peek()`, `extractRoot()`, `buildHeap(int[] arr)`, 4 traversals | Dynamic array-backed Min/Max-Heap |
 
 ## Time & Space Complexity
 

@@ -31,6 +31,9 @@ public class BinarySearchTree {
     }
 
     public int findMin() {
+        if (root == null) {
+            throw new IllegalStateException("Tree is empty");
+        }
         TreeNode c = root;
         while (c.left != null) {
             c = c.left;
@@ -39,6 +42,9 @@ public class BinarySearchTree {
     }
 
     public int findMax() {
+        if (root == null) {
+            throw new IllegalStateException("Tree is empty");
+        }
         TreeNode c = root;
         while (c.right != null) {
             c = c.right;

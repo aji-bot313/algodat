@@ -21,10 +21,16 @@ public class PriorityQueue {
     }
 
     public int peek() {
+        if (h == null) {
+            throw new IllegalStateException("PriorityQueue is empty");
+        }
         return h.data;
     }
 
     public int pop() {
+        if (h == null) {
+            throw new IllegalStateException("PriorityQueue is empty");
+        }
         int v = h.data;
         h = h.next;
         s--;

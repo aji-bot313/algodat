@@ -9,13 +9,18 @@ public class InfixToPostfix {
         StringBuilder r = new StringBuilder();
         LinkedStack st = new LinkedStack();
         for (char c : s.toCharArray()) {
-            if (Character.isLetterOrDigit(c)) {
+            if (Character.isWhitespace(c)) {
+                continue;
+            } else if (Character.isLetterOrDigit(c)) {
                 r.append(c);
             } else if (c == '(') {
                 st.push(c);
             } else if (c == ')') {
                 while (!st.isEmpty() && st.peek() != '(') {
                     r.append((char) st.pop());
+                }
+                if (st.isEmpty()) {
+                    throw new IllegalArgumentException("Unmatched ')'");
                 }
                 st.pop();
             } else {

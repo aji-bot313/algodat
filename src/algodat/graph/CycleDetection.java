@@ -37,11 +37,13 @@ public class CycleDetection {
 
     static boolean dfsU(Graph g, int u, int p, boolean[] v) {
         v[u] = true;
+        boolean parentSkipped = false;
         for (Edge e : g.getNeighbors(u)) {
             if (e.dest == u) {
                 return true;
             }
-            if (e.dest == p) {
+            if (e.dest == p && !parentSkipped) {
+                parentSkipped = true;
                 continue;
             }
             if (v[e.dest]) {

@@ -17,17 +17,32 @@ public class HeapTree {
         if (size == heap.length) {
             heap = java.util.Arrays.copyOf(heap, heap.length * 2);
         }
-        heap[size++] = v;
-        for (int i = size / 2 - 1; i >= 0; i--) {
-            sift(i);
+        int i = size++;
+        heap[i] = v;
+        while (i > 0) {
+            int p = (i - 1) / 2;
+            if (hp(heap[i], heap[p])) {
+                int t = heap[i];
+                heap[i] = heap[p];
+                heap[p] = t;
+                i = p;
+            } else {
+                break;
+            }
         }
     }
 
     public int peek() {
+        if (size == 0) {
+            throw new IllegalStateException("Heap is empty");
+        }
         return heap[0];
     }
 
     public int extractRoot() {
+        if (size == 0) {
+            throw new IllegalStateException("Heap is empty");
+        }
         int t = heap[0];
         heap[0] = heap[--size];
         if (size > 0) {

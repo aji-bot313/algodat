@@ -37,6 +37,9 @@ public class Dijkstra {
                 continue;
             }
             for (Edge e : g.getNeighbors(c.v)) {
+                if (d[c.v] == Integer.MAX_VALUE || e.weight > Integer.MAX_VALUE - d[c.v]) {
+                    continue;
+                }
                 int nd = d[c.v] + e.weight;
                 if (nd < d[e.dest]) {
                     d[e.dest] = nd;

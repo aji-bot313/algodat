@@ -245,12 +245,62 @@ public class AlgodatTest {
         System.out.println("QuickSort     : " + (quickTime / 1000) + " us");
     }
 
+    private static void testEdgeCases() {
+        LinkedStack st = new LinkedStack();
+        st.push(1);
+        st.push(2);
+        st.push(1);
+        assertEqual(1, st.pop(), "Stack dup pop 1");
+        assertEqual(2, st.pop(), "Stack dup pop 2");
+        assertEqual(1, st.pop(), "Stack dup pop 3");
+        assertEqual("abc*d+*", InfixToPostfix.convert("a*(b*c+d)"), "Infix a*(b*c+d)");
+        assertEqual("abc*d+*", InfixToPostfix.convert("a * ( b * c + d )"), "Infix spaces");
+
+        BinaryTree bt = new BinaryTree();
+        bt.insert(1);
+        bt.insert(2);
+        bt.insert(3);
+        bt.insert(4);
+        assertEqual(1, bt.root.data, "BinaryTree root");
+        assertEqual(2, bt.root.left.data, "BinaryTree left");
+        assertEqual(3, bt.root.right.data, "BinaryTree right");
+        assertEqual(4, bt.root.left.left.data, "BinaryTree left.left");
+
+        SinglyLinkedList sl = new SinglyLinkedList();
+        sl.insert(3);
+        sl.insert(1);
+        sl.insert(2);
+        MergeSort.sort(sl);
+        sl.insert(9);
+        assertEqual(4, sl.getLength(), "MergeSort+insert len");
+        assertEqual(3, sl.get(2), "MergeSort+insert [2]");
+        assertEqual(9, sl.get(3), "MergeSort+insert [3]");
+
+        for (int algo = 0; algo < 5; algo++) {
+            CircularSinglyLinkedList cl = new CircularSinglyLinkedList();
+            cl.insert(3);
+            cl.insert(1);
+            cl.insert(2);
+            if (algo == 0) BubbleSort.sort(cl);
+            else if (algo == 1) SelectionSort.sort(cl);
+            else if (algo == 2) InsertionSort.sort(cl);
+            else if (algo == 3) MergeSort.sort(cl);
+            else QuickSort.sort(cl);
+            assertEqual(true, cl.getTail().next == cl.getHead(), "Circular sort invariant " + algo);
+            assertEqual(1, cl.get(0), "Circular sort [0] " + algo);
+            assertEqual(2, cl.get(1), "Circular sort [1] " + algo);
+            assertEqual(3, cl.get(2), "Circular sort [2] " + algo);
+        }
+        System.out.println("PASS: EdgeCases (Stack dups, Infix spaces, BinaryTree, Circular sorts)");
+    }
+
     public static void main(String[] args) {
         testLinkedList();
         testStackAndQueue();
         testTrees();
         testGraph();
         testSorting();
+        testEdgeCases();
         runBenchmark();
         System.out.println("ALL TESTS PASSED.");
     }

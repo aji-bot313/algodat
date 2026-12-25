@@ -40,21 +40,29 @@ public class MST {
 
     public static List<Edge> prim(Graph g) {
         int n = g.getVertices();
-        boolean[] in = new boolean[n];
         List<Edge> m = new ArrayList<>();
+        if (n == 0) {
+            return m;
+        }
+        boolean[] in = new boolean[n];
         PriorityQueue<Edge> pq = new PriorityQueue<>();
-        in[0] = true;
-        pq.addAll(g.getNeighbors(0));
-        while (!pq.isEmpty()) {
-            Edge e = pq.poll();
-            if (in[e.dest]) {
+        for (int start = 0; start < n; start++) {
+            if (in[start]) {
                 continue;
             }
-            in[e.dest] = true;
-            m.add(e);
-            for (Edge x : g.getNeighbors(e.dest)) {
-                if (!in[x.dest]) {
-                    pq.add(x);
+            in[start] = true;
+            pq.addAll(g.getNeighbors(start));
+            while (!pq.isEmpty()) {
+                Edge e = pq.poll();
+                if (in[e.dest]) {
+                    continue;
+                }
+                in[e.dest] = true;
+                m.add(e);
+                for (Edge x : g.getNeighbors(e.dest)) {
+                    if (!in[x.dest]) {
+                        pq.add(x);
+                    }
                 }
             }
         }
